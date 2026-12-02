@@ -401,7 +401,7 @@ export default function TermsAndConditions() {
         </header>
         <div className="mb-10 rounded-xl border border-accent/15 bg-accent/4 p-4">
           <p className="text-sm leading-7 opacity-60">
-            Please read these Terms carefully before using Nexus. By continuing
+            Please read these terms carefully before using Nexus. By continuing
             to use the platform, you acknowledge that you have read and agree to
             these Terms.
           </p>

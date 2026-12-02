@@ -1,14 +1,14 @@
 "use client";
-import Banner from "@/components/layout/essentials/banner";
+import Banner from "@/components/layout/home/banner";
 import Hero from "../components/layout/essentials/hero";
 import NavBar from "@/components/layout/essentials/navBar";
 import MenuStructure from "@/components/layout/essentials/menuStructure";
-import LatestReviews from "@/components/layout/essentials/latestReviews";
-import RinaNews from "@/components/layout/essentials/rinaNews";
-import Countdown from "@/components/layout/essentials/countdown";
-import TopWatchers from "@/components/layout/essentials/topWatchers";
-import Footer from "@/components/layout/essentials/footer";
-import LatestActivities from "@/components/layout/essentials/latestActivities";
+import LatestReviews from "@/components/layout/home/latestReviews";
+import RinaNews from "@/components/layout/home/rinaNews";
+import Countdown from "@/components/layout/home/countdown";
+import TopWatchers from "@/components/layout/home/topWatchers";
+import Footer from "@/components/layout/home/footer";
+import LatestActivities from "@/components/layout/home/latestActivities";
 import Moments from "@/components/layout/essentials/moments";
 
 export default function Page() {

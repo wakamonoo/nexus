@@ -1,21 +1,18 @@
 "use client";
 import { TitleContext } from "@/context/titleContext";
 import { useContext, useEffect, useState } from "react";
-import Image from "next/image";
 import { FaQuoteLeft } from "react-icons/fa";
-import { MdClose, MdRateReview } from "react-icons/md";
-import { useRouter } from "next/navigation";
+import { MdRateReview } from "react-icons/md";
 import { LoaderContext } from "@/context/loaderContext";
 import { UserContext } from "@/context/userContext";
 import ConfirmReviewDeleteModal from "../../modals/confirmReviewDeleteModal";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
-import { BiDotsHorizontal, BiDotsHorizontalRounded } from "react-icons/bi";
-import CircledButton from "../../buttons/circledButton";
+import { BiDotsHorizontalRounded } from "react-icons/bi";
 import { SocketContext } from "@/context/socketContext";
-import RegularButton from "@/components/buttons/regularButton";
 import ReviewsLoader from "@/components/loaders/reviewsLoader";
 import ReviewOptions from "@/components/options/reviewOptions";
+import Link from "next/link";
 
 dayjs.extend(relativeTime);
 
@@ -29,7 +26,6 @@ export default function ProfileReviews({ profileUser }) {
   const [selectedReview, setSelectedReview] = useState(null);
   const [reviews, setReviews] = useState([]);
   const { reviewVotes } = useContext(SocketContext);
-  const router = useRouter();
 
   const isLoading = titlesLoad || allUsersLoading || !profileUser;
 
@@ -38,7 +34,7 @@ export default function ProfileReviews({ profileUser }) {
       const profileUserReviews = titles?.flatMap(
         (t) =>
           t.reviews
-            ?.filter((r) => r.userId === profileUser.uid)
+            ?.filter((r) => r.userId === profileUser?.uid)
             .map((r) => ({
               ...r,
               title: t.title,

@@ -3,8 +3,8 @@ import { useContext, useEffect, useState } from "react";
 import { UserContext } from "@/context/userContext";
 import ButtonLoader from "../../loaders/buttonLoader";
 import AddPostModal from "../../modals/addPostModal";
-import UserSearch from "./userSearch";
 import CircledButton from "../../buttons/circledButton";
+import UserSearch from "./userSearch";
 
 export default function Banner() {
   const { user, loading, setShowSignInModal } = useContext(UserContext);

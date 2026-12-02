@@ -12,7 +12,7 @@ import "./globals.css";
 import { ListProvider } from "@/context/listContext";
 import { MomentProvider } from "@/context/momentContext";
 import { FeedbackProvider } from "@/context/feedbackContext";
-import FeedbackPopUp from "@/components/layout/essentials/feedbackPopUp";
+import FeedbackPopUp from "@/components/layout/home/feedbackPopUp";
 import { Analytics } from "@vercel/analytics/next";
 
 // Fonts

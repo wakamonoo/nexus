@@ -21,6 +21,7 @@ import RegularButton from "@/components/buttons/regularButton";
 import Swal from "sweetalert2";
 import CitadelOptions from "@/components/options/citadelOptions";
 import { FaCopy } from "react-icons/fa6";
+import Linkify from "linkify-react";
 
 dayjs.extend(relativeTime);
 
@@ -152,10 +153,7 @@ export default function Citadel() {
   };
 
   const sendMessage = async () => {
-    if (
-      sendMessageInFlight.current ||
-      (!input.trim() && files.length === 0)
-    )
+    if (sendMessageInFlight.current || (!input.trim() && files.length === 0))
       return;
 
     const actionId = `send-message:${user?.uid}`;
@@ -677,7 +675,16 @@ export default function Citadel() {
                                         }`}
                                         style={{ overflowWrap: "anywhere" }}
                                       >
-                                        {msg.text}
+                                        <Linkify
+                                          options={{
+                                            target: "_blank",
+                                            rel: "noopener noreferrer",
+                                            className:
+                                              "text-blue-400 underline break-all",
+                                          }}
+                                        >
+                                          {msg.text}
+                                        </Linkify>
                                       </p>
                                     </div>
                                   )}

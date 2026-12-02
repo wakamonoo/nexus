@@ -122,7 +122,7 @@ export default function HeroFund() {
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-7 opacity-60">
             Help keep the platform running and support its continued
-            decelopment.
+            development.
           </p>
         </header>
         <div className="mb-10 rounded-xl border border-accent/15 bg-accent/4 p-4">
