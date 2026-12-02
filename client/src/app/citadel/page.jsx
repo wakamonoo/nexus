@@ -668,11 +668,7 @@ export default function Citadel() {
                                       }`}
                                     >
                                       <p
-                                        className={`text-base text-normal flex whitespace-pre-wrap max-w-full ${
-                                          ownMessage
-                                            ? "justify-end border-(--color-panel)"
-                                            : "justify-start border-(--color-secondary)"
-                                        }`}
+                                        className="text-base text-normal whitespace-pre-wrap max-w-full"
                                         style={{ overflowWrap: "anywhere" }}
                                       >
                                         <Linkify
