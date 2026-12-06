@@ -122,6 +122,8 @@ export default function AddMomenttModal({ setShowAddMomentModal }) {
   const [cameraFacing, setCameraFacing] = useState("environment");
   const requestInFlight = useRef(false);
   const [caption, setCaption] = useState("");
+  const [focusPoint, setFocusPoint] = useState(null);
+  const focusTimeoutRef = useRef(null);
   const inputRef = useRef(null);
 
   const handleTitleSearch = async () => {
@@ -264,6 +266,42 @@ export default function AddMomenttModal({ setShowAddMomentModal }) {
     } catch (err) {
       console.error("flash error", err);
     }
+  };
+
+  const handleFocus = async (e) => {
+    const video = videoRef.current;
+    const track = cameraStream?.getVideoTracks()[0];
+
+    if (!video || !track) return;
+
+    const rect = video.getBoundingClientRect();
+
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    setFocusPoint({ x, y });
+
+    clearTimeout(focusTimeoutRef.current);
+
+    try {
+      const capabilities = track.getCapabilities();
+
+      if (capabilities.focusMode?.includes("single-shot")) {
+        await track.applyConstraints({
+          advanced: [{ focusMode: "single-shot" }],
+        });
+      } else if (capabilities.focusMode?.includes("continuous")) {
+        await track.applyConstraints({
+          advanced: [{ focusMode: "continuous" }],
+        });
+      }
+    } catch (err) {
+      console.warn("Focus adjustment unavailable:", err);
+    }
+
+    focusTimeoutRef.current = setTimeout(() => {
+      setFocusPoint(null);
+    }, 1500);
   };
 
   const capturePhoto = () => {
@@ -519,12 +557,30 @@ export default function AddMomenttModal({ setShowAddMomentModal }) {
                 </div>
               </div>
               <div className="relative aspect-5/7 w-[min(90vw,57.14vh)] border border-accent rounded-lg overflow-hidden">
-                <video
-                  ref={videoRef}
-                  autoPlay
-                  playsInline
-                  className={`h-full w-full object-cover ${cameraFacing === "user" ? "scale-x-[-1]" : ""}`}
-                />
+                <div className="relative h-full w-full" onClick={handleFocus}>
+                  <video
+                    ref={videoRef}
+                    autoPlay
+                    playsInline
+                    className={`h-full w-full object-cover ${
+                      cameraFacing === "user" ? "scale-x-[-1]" : ""
+                    }`}
+                  />
+
+                  {focusPoint && (
+                    <div
+                      className="absolute pointer-events-none z-10"
+                      style={{
+                        left: focusPoint.x,
+                        top: focusPoint.y,
+                        transform: "translate(-50%, -50%)",
+                      }}
+                    >
+                      <div className="h-16 w-16 border-2 border-(--color-zeus) rounded-full animate-[focusRing_0.25s_ease-out] shadow-[0_0_8px_rgba(0,0,0,0.4)]" />
+                    </div>
+                  )}
+                </div>
+
                 <canvas ref={canvasRef} className="hidden" />
               </div>
 
