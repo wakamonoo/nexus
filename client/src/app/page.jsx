@@ -9,7 +9,7 @@ import Countdown from "@/components/layout/home/countdown";
 import TopWatchers from "@/components/layout/home/topWatchers";
 import Footer from "@/components/layout/home/footer";
 import LatestActivities from "@/components/layout/home/latestActivities";
-import Moments from "@/components/layout/essentials/moments";
+import Moments from "@/components/layout/home/moments";
 
 export default function Page() {
   return (

@@ -43,7 +43,7 @@ export default function PostOptions({ postId }) {
           setPostToEdit(posts?.find((p) => p.postId === postId));
           setShowEditPostModal(true);
         }}
-        className="flex w-full items-center gap-2 hover:bg-(--color-panel) focus:bg-(--color-panel) p-4 rounded cursor-pointer"
+        className="flex w-full items-center gap-2 hover:bg-(--color-panel) active:bg-(--color-panel) p-4 rounded cursor-pointer"
       >
         <FaPen className="text-xl shrink-0" />
         <p className="text-base font-bold">Edit post</p>
@@ -54,7 +54,7 @@ export default function PostOptions({ postId }) {
           setPostToDelete(postId);
           setShowConfirmPostDeleteModal(true);
         }}
-        className="flex w-full items-center gap-2 hover:bg-(--color-panel) focus:bg-(--color-panel) p-4 rounded cursor-pointer"
+        className="flex w-full items-center gap-2 hover:bg-(--color-panel) active:bg-(--color-panel) p-4 rounded cursor-pointer"
       >
         <FaTrash className="text-xl shrink-0" />
         <p className="text-base font-bold">Delete post</p>

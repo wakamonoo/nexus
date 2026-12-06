@@ -563,21 +563,20 @@ export default function UserProfile() {
                                 />
                               </div>
                             </div>
-                              <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 flex h-8 w-8 flex-col items-center justify-center rounded-md border-2 border-(--color-bg) bg-second overflow-hidden">
-                                <div className="absolute top-0 flex w-full items-center justify-center bg-accent/60">
-                                  <span className="text-[8px] font-semibold uppercase">
-                                    {new Date(
-                                      moment?.createdAt,
-                                    ).toLocaleDateString("en-US", {
-                                      month: "short",
-                                    })}
-                                  </span>
-                                </div>
-                                <span className="mt-3 text-[10px] font-bold leading-none">
-                                  {new Date(moment?.createdAt).getDate()}
+                            <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 flex h-8 w-8 flex-col items-center justify-center rounded-md border-2 border-(--color-bg) bg-second overflow-hidden">
+                              <div className="absolute top-0 flex w-full items-center justify-center bg-accent/60">
+                                <span className="text-[8px] font-semibold uppercase">
+                                  {new Date(
+                                    moment?.createdAt,
+                                  ).toLocaleDateString("en-US", {
+                                    month: "short",
+                                  })}
                                 </span>
                               </div>
-                         
+                              <span className="mt-3 text-[10px] font-bold leading-none">
+                                {new Date(moment?.createdAt).getDate()}
+                              </span>
+                            </div>
                           </div>
                         );
                       })
@@ -607,7 +606,7 @@ export default function UserProfile() {
               )}
             </div>
 
-            <div className="w-full h-full p-2">
+            <div id="rank" className="w-full h-full p-2">
               <h4 className="font-bold text-lg">
                 {profileUser?.uid === user?.uid
                   ? "Your"
@@ -769,7 +768,7 @@ export default function UserProfile() {
             loadingMemory ? (
               <RinaLoaderMemory />
             ) : profileUser?.totalWatched > 0 ? (
-              <div className="w-full h-full flex flex-col justify-center items-center p-2 border border-panel transition-all duration-200 hover:-translate-y-1 focus:-translate-y-1 cursor-pointer rounded my-4">
+              <div className="w-full h-full flex flex-col justify-center items-center p-2 border border-panel transition-all duration-200 hover:-translate-y-1 active:-translate-y-1 cursor-pointer rounded my-4">
                 {!loadingMemory && memory && (
                   <div className="p-4">
                     <div className="flex items-center gap-3 pb-4">

@@ -41,7 +41,9 @@ export default function Activities() {
                   ? `/profile/${activity?.userId}/#library`
                   : activity?.type === "review"
                     ? `/profile/${activity?.userId}/#reviews`
-                    : null;
+                    : activity?.type === "rank"
+                      ? `/profile/${activity?.userId}/#rank`
+                      : null;
 
             return (
               <Link

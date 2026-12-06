@@ -52,7 +52,7 @@ export default function TitleOptions({ titleId, hasReview, hasRank }) {
           }
           handleWatch(titleId);
         }}
-        className="flex w-full items-center gap-2 hover:bg-(--color-panel) focus:bg-(--color-panel) p-4 rounded cursor-pointer"
+        className="flex w-full items-center gap-2 hover:bg-(--color-panel) active:bg-(--color-panel) p-4 rounded cursor-pointer"
       >
         {watched ? (
           <>

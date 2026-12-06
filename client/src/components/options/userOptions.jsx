@@ -55,7 +55,7 @@ export default function UserOptions({ setShowUserOptions, userOptRef }) {
               setIsLoading(true);
             }
           }}
-          className="flex items-center gap-2 cursor-pointer hover:bg-(--color-panel) focus:bg-(--color-panel) p-4 rounded"
+          className="flex items-center gap-2 cursor-pointer hover:bg-(--color-panel) active:bg-(--color-panel) p-4 rounded"
         >
           {user ? (
             <>
@@ -83,7 +83,7 @@ export default function UserOptions({ setShowUserOptions, userOptRef }) {
             onClick={() => {
               if (pathname !== "/admin") setIsLoading(true);
             }}
-            className="flex items-center gap-2 cursor-pointer hover:bg-(--color-panel) focus:bg-(--color-panel) p-4 rounded"
+            className="flex items-center gap-2 cursor-pointer hover:bg-(--color-panel) active:bg-(--color-panel) p-4 rounded"
           >
             <MdAdminPanelSettings className="text-2xl" />
             <p className="text-base font-bold text-normal">Admin</p>
@@ -99,7 +99,7 @@ export default function UserOptions({ setShowUserOptions, userOptRef }) {
               setIsLoading(true);
             }
           }}
-          className="flex items-center gap-2 cursor-pointer hover:bg-(--color-panel) focus:bg-(--color-panel) p-4 rounded"
+          className="flex items-center gap-2 cursor-pointer hover:bg-(--color-panel) active:bg-(--color-panel) p-4 rounded"
         >
           <MdCheckBox className="text-2xl" />
           <p className="text-base font-bold text-normal">Portfolio</p>
@@ -114,7 +114,7 @@ export default function UserOptions({ setShowUserOptions, userOptRef }) {
               setIsLoading(true);
             }
           }}
-          className="flex items-center gap-2 cursor-pointer hover:bg-(--color-panel) focus:bg-(--color-panel) p-4 rounded"
+          className="flex items-center gap-2 cursor-pointer hover:bg-(--color-panel) active:bg-(--color-panel) p-4 rounded"
         >
           <PiRankingDuotone className="text-2xl" />
           <p className="text-base font-bold text-normal">Powerboard</p>
@@ -124,7 +124,7 @@ export default function UserOptions({ setShowUserOptions, userOptRef }) {
             setShowUserOptions(false);
             setShowSignInModal(true);
           }}
-          className="flex items-center gap-2 cursor-pointer hover:bg-(--color-panel) focus:bg-(--color-panel) p-4 rounded"
+          className="flex items-center gap-2 cursor-pointer hover:bg-(--color-panel) active:bg-(--color-panel) p-4 rounded"
         >
           {user ? (
             <>

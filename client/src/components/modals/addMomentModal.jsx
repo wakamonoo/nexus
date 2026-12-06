@@ -3,7 +3,6 @@ import { UserContext } from "@/context/userContext";
 import { LoaderContext } from "@/context/loaderContext";
 import { useContext, useEffect, useRef, useState } from "react";
 import {
-  MdCamera,
   MdCameraAlt,
   MdCameraswitch,
   MdClose,
@@ -13,9 +12,6 @@ import {
 } from "react-icons/md";
 import Swal from "sweetalert2";
 import RegularButton from "../buttons/regularButton";
-import { ListContext } from "@/context/listContext";
-import Avatar from "@/assets/defaultAvatar.png";
-import SecondaryButton from "../buttons/secondaryButton";
 import { TitleContext } from "@/context/titleContext";
 import { IoRadioButtonOff, IoRadioButtonOn } from "react-icons/io5";
 import { MomentContext } from "@/context/momentContext";
@@ -33,6 +29,35 @@ if (APP_ENV === "production") {
   BASE_URL = "http://localhost:4000";
 }
 
+const optimizeCameraTrack = async (track) => {
+  if (!track) return;
+
+  try {
+    const capabilities = track.getCapabilities();
+    const advanced = {};
+
+    if (capabilities.focusMode?.includes("continuous")) {
+      advanced.focusMode = "continuous";
+    }
+
+    if (capabilities.exposureMode?.includes("continuous")) {
+      advanced.exposureMode = "continuous";
+    }
+
+    if (capabilities.whiteBalanceMode?.includes("continuous")) {
+      advanced.whiteBalanceMode = "continuous";
+    }
+
+    if (Object.keys(advanced).length > 0) {
+      await track.applyConstraints({
+        advanced: [advanced],
+      });
+    }
+  } catch (err) {
+    console.error("Camera optimization unavailable:", err);
+  }
+};
+
 const SelectionCard = ({ title, selectedTitle, setSelectedTitle }) => {
   const isSelected = selectedTitle?.titleId === title.titleId;
 
@@ -41,7 +66,7 @@ const SelectionCard = ({ title, selectedTitle, setSelectedTitle }) => {
       onClick={() => {
         setSelectedTitle(isSelected ? null : title);
       }}
-      className={`flex gap-4 items-start cursor-pointer px-2 py-4 border rounded-lg  ${isSelected ? "border-(--color-accent) bg-accent/10" : "border-(--color-panel) hover:bg-(--color-panel) focus:bg-(--color-panel)"}`}
+      className={`flex gap-4 items-start cursor-pointer px-2 py-4 border rounded-lg  ${isSelected ? "border-(--color-accent) bg-accent/10" : "border-(--color-panel) hover:bg-(--color-panel) active:bg-(--color-panel)"}`}
     >
       {isSelected ? (
         <IoRadioButtonOn className="text-xl text-zeus mt-2 shrink-0" />
@@ -81,8 +106,7 @@ const SelectionCard = ({ title, selectedTitle, setSelectedTitle }) => {
 
 export default function AddMomenttModal({ setShowAddMomentModal }) {
   const { user } = useContext(UserContext);
-  const { startActionLoading, finishActionLoading } =
-    useContext(LoaderContext);
+  const { startActionLoading, finishActionLoading } = useContext(LoaderContext);
   const { titles } = useContext(TitleContext);
   const { setMoments } = useContext(MomentContext);
   const [selectedTitle, setSelectedTitle] = useState(null);
@@ -138,15 +162,31 @@ export default function AddMomenttModal({ setShowAddMomentModal }) {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
-          facingMode: cameraFacing,
+          facingMode: { ideal: cameraFacing },
+          width: { ideal: 3840 },
+          height: { ideal: 2160 },
+          frameRate: { ideal: 30 },
         },
         audio: false,
       });
+
+      const track = stream.getVideoTracks()[0];
+
+      await optimizeCameraTrack(track);
 
       setCameraStream(stream);
       setShowCamera(true);
     } catch (err) {
       console.error("camera error:", err);
+
+      Swal.fire({
+        toast: true,
+        position: "bottom-start",
+        title: "Unable to access camera!",
+        icon: "error",
+        timer: 2000,
+        showConfirmButton: false,
+      });
     }
   };
 
@@ -170,15 +210,20 @@ export default function AddMomenttModal({ setShowAddMomentModal }) {
 
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
-          facingMode: newFacing,
+          facingMode: { ideal: newFacing },
+          width: { ideal: 3840 },
+          height: { ideal: 2160 },
+          frameRate: { ideal: 30 },
         },
         audio: false,
       });
 
+      await optimizeCameraTrack(stream.getVideoTracks()[0]);
+
       setCameraFacing(newFacing);
       setCameraStream(stream);
     } catch (err) {
-      console.error("camera rotation error", err);
+      console.error("camera rotation error:", err);
     }
   };
 
@@ -227,18 +272,16 @@ export default function AddMomenttModal({ setShowAddMomentModal }) {
 
     if (!video || !canvas) return;
 
-    const targetWidth = 1080;
-    const targetHeight = 1512;
-
-    canvas.width = targetWidth;
-    canvas.height = targetHeight;
-
-    const context = canvas.getContext("2d");
-
     const videoWidth = video.videoWidth;
     const videoHeight = video.videoHeight;
 
-    const targetRatio = targetWidth / targetHeight;
+    if (!videoWidth || !videoHeight) return;
+
+    const context = canvas.getContext("2d");
+
+    if (!context) return;
+
+    const targetRatio = 1080 / 1512;
     const videoRatio = videoWidth / videoHeight;
 
     let cropWidth = videoWidth;
@@ -254,47 +297,52 @@ export default function AddMomenttModal({ setShowAddMomentModal }) {
       cropY = (videoHeight - cropHeight) / 2;
     }
 
+    const targetWidth = Math.min(2160, Math.floor(cropWidth));
+    const targetHeight = Math.round(targetWidth / targetRatio);
+
+    canvas.width = targetWidth;
+    canvas.height = targetHeight;
+
+    context.imageSmoothingEnabled = true;
+    context.imageSmoothingQuality = "high";
+
     if (cameraFacing === "user") {
       context.save();
       context.translate(targetWidth, 0);
       context.scale(-1, 1);
-
-      context.drawImage(
-        video,
-        cropX,
-        cropY,
-        cropWidth,
-        cropHeight,
-        0,
-        0,
-        targetWidth,
-        targetHeight,
-      );
-    } else {
-      context.drawImage(
-        video,
-        cropX,
-        cropY,
-        cropWidth,
-        cropHeight,
-        0,
-        0,
-        targetWidth,
-        targetHeight,
-      );
     }
 
-    canvas.toBlob((blob) => {
-      if (!blob) return;
+    context.drawImage(
+      video,
+      cropX,
+      cropY,
+      cropWidth,
+      cropHeight,
+      0,
+      0,
+      targetWidth,
+      targetHeight,
+    );
 
-      const file = new File([blob], "moment.jpg", {
-        type: "image/jpeg",
-      });
+    if (cameraFacing === "user") {
+      context.restore();
+    }
 
-      setCapturedPhoto(file);
-      setShowCamera(false);
-      setCameraStream(null);
-    }, "image/jpeg");
+    canvas.toBlob(
+      (blob) => {
+        if (!blob) return;
+
+        const file = new File([blob], "moment.jpg", {
+          type: "image/jpeg",
+        });
+
+        setCapturedPhoto(file);
+        setShowCamera(false);
+        setCameraStream(null);
+      },
+      "image/jpeg",
+      0.95,
+    );
   };
 
   useEffect(() => {

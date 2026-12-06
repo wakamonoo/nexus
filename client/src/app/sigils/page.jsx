@@ -34,7 +34,7 @@ export default function Sigil() {
             <div
               key={sigil.key}
               tabIndex={0}
-              className="w-full h-full flex flex-col justify-center items-center p-2 border border-panel rounded transition-all duration-200 hover:-translate-y-1 focus:-translate-y-1 cursor-pointer"
+              className="w-full h-full flex flex-col justify-center items-center p-2 border border-panel rounded transition-all duration-200 hover:-translate-y-1 active:-translate-y-1 cursor-pointer"
             >
               <Image
                 src={sigil.image}

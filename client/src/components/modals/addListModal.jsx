@@ -51,7 +51,7 @@ const SelectionCard = ({
           ];
         });
       }}
-      className={`flex gap-4 items-start cursor-pointer px-2 py-4 border rounded-lg  ${isSelected ? "border-(--color-accent) bg-accent/10" : "border-(--color-panel) hover:bg-(--color-panel) focus:bg-(--color-panel)"}`}
+      className={`flex gap-4 items-start cursor-pointer px-2 py-4 border rounded-lg  ${isSelected ? "border-(--color-accent) bg-accent/10" : "border-(--color-panel) hover:bg-(--color-panel) active:bg-(--color-panel)"}`}
     >
       {isSelected ? (
         <IoRadioButtonOn className="text-xl text-zeus mt-2 shrink-0" />

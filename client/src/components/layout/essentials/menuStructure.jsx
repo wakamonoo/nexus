@@ -22,7 +22,7 @@ export default function MenuStructure() {
           setShowMenu(false);
           if (pathname !== "/about") setIsLoading(true);
         }}
-        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) focus:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
+        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) active:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
       >
         <FaInfo className="text-2xl" />
         <p className="text-base flex font-bold">About</p>
@@ -33,7 +33,7 @@ export default function MenuStructure() {
           setShowMenu(false);
           if (pathname !== "/sigils") setIsLoading(true);
         }}
-        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) focus:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
+        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) active:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
       >
         <GiSwordsEmblem className="text-2xl" />
         <p className="text-base flex font-bold">Sigils</p>
@@ -44,7 +44,7 @@ export default function MenuStructure() {
           setShowMenu(false);
           if (pathname !== "/communityFeedback") setIsLoading(true);
         }}
-        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) focus:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
+        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) active:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
       >
         <FaPenToSquare className="text-2xl" />
         <p className="text-base flex font-bold">Community Feedback</p>
@@ -55,7 +55,7 @@ export default function MenuStructure() {
           setShowMenu(false);
           if (pathname !== "/recommendations") setIsLoading(true);
         }}
-        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) focus:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
+        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) active:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
       >
         <FaLightbulb className="text-2xl" />
         <p className="text-base flex font-bold">Recommendations</p>
@@ -66,7 +66,7 @@ export default function MenuStructure() {
           setShowMenu(false);
           if (pathname !== "/heroFund") setIsLoading(true);
         }}
-        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) focus:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
+        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) active:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
       >
         <FaDonate className="text-2xl " />
         <p className="text-base flex font-bold">Hero Fund</p>
@@ -77,7 +77,7 @@ export default function MenuStructure() {
           setShowMenu(false);
           if (pathname !== "/trustAndLegality") setIsLoading(true);
         }}
-        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) focus:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
+        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) active:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
       >
         <FaBalanceScale className="text-2xl" />
         <p className="text-base flex font-bold">Trust & Legality</p>
@@ -88,7 +88,7 @@ export default function MenuStructure() {
           setShowMenu(false);
           if (pathname !== "/termsAndConditions") setIsLoading(true);
         }}
-        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) focus:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
+        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) active:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
       >
         <RiContractFill className="text-2xl" />
         <p className="text-base flex font-bold">Terms & Conditions</p>
@@ -99,7 +99,7 @@ export default function MenuStructure() {
           setShowMenu(false);
           if (pathname !== "/privacyPolicy") setIsLoading(true);
         }}
-        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) focus:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
+        className="flex items-center cursor-pointer gap-4 hover:bg-(--color-panel) active:bg-(--color-panel) group w-full p-4 rounded transition-all duration-300"
       >
         <FaFileShield className="text-2xl" />
         <p className="text-base flex font-bold">Privacy Policy</p>

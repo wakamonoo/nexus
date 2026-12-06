@@ -12,7 +12,7 @@ export default function ListOptions({
           setShowEditListModal(true);
           setShowListOption(false);
         }}
-        className="flex w-full items-center gap-2 hover:bg-(--color-panel) focus:bg-(--color-panel) p-4 rounded cursor-pointer"
+        className="flex w-full items-center gap-2 hover:bg-(--color-panel) active:bg-(--color-panel) p-4 rounded cursor-pointer"
       >
         <FaPen className="text-xl shrink-0" />
         <p className="text-base font-bold">Edit list</p>
@@ -22,7 +22,7 @@ export default function ListOptions({
           setShowConfirmListDeleteModal(true);
           setShowListOption(false);
         }}
-        className="flex w-full items-center gap-2 hover:bg-(--color-panel) focus:bg-(--color-panel) p-4 rounded cursor-pointer"
+        className="flex w-full items-center gap-2 hover:bg-(--color-panel) active:bg-(--color-panel) p-4 rounded cursor-pointer"
       >
         <FaTrash className="text-xl shrink-0" />
         <p className="text-base font-bold">Delete list</p>

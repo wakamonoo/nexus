@@ -95,7 +95,7 @@ export default function Lists() {
                   href={`/hex/lists/${list.listId}`}
                   onClick={() => setIsLoading(true)}
                   key={list.listId || list._id}
-                  className="group relative block rounded-xl bg-linear-to-b from-(--color-panel) to-(--color-secondary) border border-panel hover:border-(--color-secondary) focus:border-(--color-secondary) transition-all duration-200 cursor-pointer"
+                  className="group relative block rounded-xl bg-linear-to-b from-(--color-panel) to-(--color-secondary) border border-panel hover:border-(--color-secondary) active:border-(--color-secondary) transition-all duration-200 cursor-pointer"
                 >
                   <div className="p-4">
                     <div className="relative h-42 md:h-50">
