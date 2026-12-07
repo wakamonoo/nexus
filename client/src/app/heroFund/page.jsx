@@ -94,11 +94,7 @@ export default function HeroFund() {
     script.type = "text/javascript";
     script.onload = () => {
       if (window.kofiwidget2) {
-        window.kofiwidget2.init(
-          "support Nexus on kofi",
-          "#ed1d24",
-          "U5F225NGUC",
-        );
+        window.kofiwidget2.init("Support Nexus", "#ed1d24", "U5F225NGUC");
 
         container.innerHTML = window.kofiwidget2.getHTML();
       }
@@ -108,7 +104,7 @@ export default function HeroFund() {
 
     return () => {
       script.remove();
-      container.html = "";
+      container.innerHTML = "";
     };
   }, []);
 

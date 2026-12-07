@@ -86,6 +86,31 @@ export default function Main() {
   const [canScroll9, setCanScroll9] = useState(false);
 
   useEffect(() => {
+    const container = document.getElementById("kofi-widget");
+
+    if (!container) return;
+
+    const script = document.createElement("script");
+
+    script.src = "https://storage.ko-fi.com/cdn/widget/Widget_2.js";
+    script.type = "text/javascript";
+    script.onload = () => {
+      if (window.kofiwidget2) {
+        window.kofiwidget2.init("Support Nexus", "#ed1d24", "U5F225NGUC");
+
+        container.innerHTML = window.kofiwidget2.getHTML();
+      }
+    };
+
+    container.appendChild(script);
+
+    return () => {
+      script.remove();
+      container.innerHTML = "";
+    };
+  }, []);
+
+  useEffect(() => {
     const current = scrollRef1.current;
     if (!current) return;
 
@@ -484,14 +509,17 @@ export default function Main() {
             </p>
           </Link>
         </div>
-        <div className="flex flex-1 items-center gap-2 bg-panel px-4 py-2 rounded-full">
-          <input
-            type="text"
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Locate titles accross Marvel Sagas..."
-            className="w-full outline-none text-base text-normal truncate"
-          />
+        <div className="flex flex-col md:flex-row gap-2 items-end md:items-center">
+          <div className="flex w-full items-center gap-2 bg-panel px-4 py-2 rounded-full">
+            <input
+              type="text"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              placeholder="Locate titles accross Marvel Sagas..."
+              className="w-full outline-none text-base text-normal truncate"
+            />
+          </div>
+          <div id="kofi-widget" />
         </div>
 
         {loading ? (

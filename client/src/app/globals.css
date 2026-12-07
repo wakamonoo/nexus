@@ -246,3 +246,15 @@
     opacity: 1;
   }
 }
+
+/* ———————————————————————————————————— kofi ——— */
+#kofi-widget a {
+  border-radius: 9999px !important;
+  overflow: hidden;
+  width: fit-content;
+}
+
+#kofi-widget img {
+  width: fit-content;
+  border-radius: 9999px !important;
+}
