@@ -5,6 +5,7 @@ import ButtonLoader from "../../loaders/buttonLoader";
 import AddPostModal from "../../modals/addPostModal";
 import CircledButton from "../../buttons/circledButton";
 import UserSearch from "./userSearch";
+import { FaSearch } from "react-icons/fa";
 
 export default function Banner() {
   const { user, loading, setShowSignInModal } = useContext(UserContext);
@@ -32,8 +33,9 @@ export default function Banner() {
           <div className="w-full">
             <div
               onClick={() => setShowSearch(true)}
-              className="bg-panel cursor-text px-4 py-2 rounded-full flex "
+              className="flex items-center gap-2 bg-panel cursor-text px-4 py-2 rounded-full"
             >
+              <FaSearch className="text-xs text-vibe shrink-0" />
               <p className="text-vibe opacity-70">Search for a user..</p>
             </div>
           </div>

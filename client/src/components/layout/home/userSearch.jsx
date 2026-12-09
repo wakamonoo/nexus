@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState } from "react";
-import { FaAngleLeft } from "react-icons/fa";
+import { FaAngleLeft, FaSearch } from "react-icons/fa";
 import { MdSearchOff } from "react-icons/md";
 import Loader from "@/components/loaders/searchLoader";
 import Avatar from "@/assets/defaultAvatar.png";
@@ -87,6 +87,7 @@ export default function UserSearch({ showSearch, setShowSearch }) {
             className="text-2xl cursor-pointer"
           />
           <div className="flex w-full justify-between items-center gap-2 bg-panel px-4 py-2 rounded-full">
+            <FaSearch className="text-xs text-vibe shrink-0" />
             <input
               ref={inputRef}
               type="text"

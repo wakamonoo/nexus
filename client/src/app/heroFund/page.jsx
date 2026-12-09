@@ -14,7 +14,7 @@ const listItemClass =
 const sections = [
   {
     number: "01",
-    title: "Why I Need Your Support",
+    title: "Why we Need Your Support",
     content: (
       <p>
         Nexus is independently built and maintained as a fan project. The
@@ -94,7 +94,7 @@ export default function HeroFund() {
     script.type = "text/javascript";
     script.onload = () => {
       if (window.kofiwidget2) {
-        window.kofiwidget2.init("Support Nexus", "#ed1d24", "U5F225NGUC");
+        window.kofiwidget2.init("Support Us", "#ed1d24", "U5F225NGUC");
 
         container.innerHTML = window.kofiwidget2.getHTML();
       }

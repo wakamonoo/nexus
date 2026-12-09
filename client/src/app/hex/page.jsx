@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { FaAngleRight } from "react-icons/fa";
+import { FaAngleRight, FaSearch } from "react-icons/fa";
 import TitleLoader from "@/components/loaders/titlesLoader";
 import Loader from "@/components/loaders/searchLoader";
 import { useContext } from "react";
@@ -17,6 +17,7 @@ import MostWatchedTitlesStructureMin from "@/components/layout/titlesStructure/m
 import TitleCard from "@/components/layout/title/titleCard";
 import TitlesLoader from "@/components/loaders/titlesLoader";
 import { FaClapperboard } from "react-icons/fa6";
+import { BsSearch } from "react-icons/bs";
 
 const APP_ENV = process.env.NEXT_PUBLIC_APP_ENV;
 
@@ -96,7 +97,7 @@ export default function Main() {
     script.type = "text/javascript";
     script.onload = () => {
       if (window.kofiwidget2) {
-        window.kofiwidget2.init("Support Nexus", "#ed1d24", "U5F225NGUC");
+        window.kofiwidget2.init("Support Us", "#ed1d24", "U5F225NGUC");
 
         container.innerHTML = window.kofiwidget2.getHTML();
       }
@@ -509,8 +510,9 @@ export default function Main() {
             </p>
           </Link>
         </div>
-        <div className="flex flex-col md:flex-row gap-2 items-end md:items-center">
+        <div className="flex items-center gap-2">
           <div className="flex w-full items-center gap-2 bg-panel px-4 py-2 rounded-full">
+            <FaSearch className="text-xs text-vibe shrink-0" />
             <input
               type="text"
               value={searchInput}
