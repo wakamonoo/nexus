@@ -7,13 +7,14 @@ import Link from "next/link";
 import { LoaderContext } from "@/context/loaderContext";
 import { GiTrophy } from "react-icons/gi";
 import { FaArrowRight, FaMedal } from "react-icons/fa";
-import ScreenTimeLoader from "../../loaders/topWatchersLoader";
-import TopWatchersLoader from "../../loaders/topWatchersLoader";
+import ScreenTimeLoader from "../../loaders/leaderboardLoader";
+import TopWatchersLoader from "../../loaders/leaderboardLoader";
 import RegularButton from "@/components/buttons/regularButton";
 import TopWatchersModal from "@/components/modals/topWatchersModal";
 import SecondaryButton from "@/components/buttons/secondaryButton";
+import LeaderboardLoader from "../../loaders/leaderboardLoader";
 
-export default function ScreenTime() {
+export default function Leaderboard() {
   const { user, allUsers, allUsersLoading } = useContext(UserContext);
   const { setIsLoading } = useContext(LoaderContext);
   const [showTopWatchersModal, setShowTopWatchersModal] = useState(false);
@@ -79,12 +80,12 @@ export default function ScreenTime() {
       <div className="mt-2 w-full">
         <div className="flex items-center gap-2 pb-2">
           <p className="text-base font-bold text-vibe opacity-60">
-            Top Watchers
+            Leaderboard
           </p>
           <div className="flex-1 border-t-2 border-panel" />
         </div>
         {allUsersLoading ? (
-          <TopWatchersLoader />
+          <LeaderboardLoader />
         ) : (
           <div className="bg-linear-to-b from-(--color-panel) to-(--color-secondary) p-4">
             <div className="mb-4 flex items-center justify-between">
@@ -141,7 +142,7 @@ export default function ScreenTime() {
                 className="cursor-pointer flex items-center justify-center gap-2 group"
               >
                 <p className="text-xs text-vibe transition-all duration-200 group-hover:text-(--color-zeus) group-active:text-(--color-zeus)">
-                  View Full Leaderboard
+                  View All
                 </p>
                 <FaArrowRight className="text-xs text-vibe transition-all duration-200 group-hover:text-(--color-zeus) group-active:text-(--color-zeus)" />
               </button>

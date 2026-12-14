@@ -137,7 +137,7 @@ export default function PingOptions({ pingId, setSelectedPing }) {
     }
   };
   return (
-    <div className="flex flex-col absolute top-10 right-0 w-60 border border-panel bg-second shadow-2xl rounded p-2 z-50">
+    <div className="flex flex-col absolute top-10 right-0 w-60 border border-panel bg-second shadow-2xl rounded p-2 z-150">
       <button
         onClick={(e) => {
           e.stopPropagation();

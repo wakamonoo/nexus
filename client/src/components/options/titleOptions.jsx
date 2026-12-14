@@ -23,7 +23,7 @@ export default function TitleOptions({ titleId, hasReview, hasRank }) {
   const watched = isTitleWatched(titleId);
 
   return (
-    <div className="flex flex-col w-60 border border-panel absolute top-full right-2 mt-2 p-2 rounded bg-second shadow-2xl z-50 overflow-hidden">
+    <div className="flex flex-col w-60 border border-panel absolute top-full right-2 mt-2 p-2 rounded bg-second shadow-2xl z-150 overflow-hidden">
       <button
         onClick={() => {
           if (!user) {

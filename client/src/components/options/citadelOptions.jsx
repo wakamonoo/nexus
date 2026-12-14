@@ -11,7 +11,7 @@ export default function CitadelOptions({
 }) {
   return (
     <div
-      className={`flex flex-col absolute -top-32 ${messageSize.width >= 180 ? "left-4" : "right-4"} sm:right-4 sm:left-auto w-50 border border-panel bg-second rounded shadow-2xl p-2 z-50`}
+      className={`flex flex-col absolute -top-32 ${messageSize.width >= 180 ? "left-4" : "right-4"} sm:right-4 sm:left-auto w-50 border border-panel bg-second rounded shadow-2xl p-2 z-150`}
     >
       <button
         onClick={() => {

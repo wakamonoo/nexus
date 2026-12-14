@@ -1,4 +1,4 @@
-export default function TopWatchersLoader() {
+export default function LeaderboardLoader() {
   return (
     <div className="w-full h-full overflow-hidden animate-pulse">
       <div className="flex flex-col gap-1 ">

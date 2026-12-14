@@ -5,6 +5,9 @@ import Link from "next/link";
 import { useContext } from "react";
 import { LoaderContext } from "@/context/loaderContext";
 import { usePathname } from "next/navigation";
+import RegularLink from "@/components/links/regularLink";
+import SecondaryCircledLink from "@/components/links/secondaryCircledLink";
+import CircledLink from "@/components/links/circledLink";
 
 export default function Footer() {
   const { setIsLoading } = useContext(LoaderContext);
@@ -70,16 +73,18 @@ export default function Footer() {
             or certified by <strong>TMDB</strong>
           </p>
         </div>
-        <Link
-          href="/heroFund"
-          onClick={() => {
-            if (pathname !== "/heroFund") setIsLoading(true);
-          }}
-          className="block mx-auto max-w-5xl text-xs text-vibe opacity-60 text-center mt-2 cursor-pointer hover:opacity-100 active:opacity-100"
-        >
-          support Nexus and help keep the community alive, growing, and free for
-          everyone
-        </Link>
+        <div className="w-full flex justify-center mt-2">
+          <div className="w-fit">
+            <CircledLink
+              href="/heroFund"
+              onClick={() => {
+                if (pathname !== "/heroFund") setIsLoading(true);
+              }}
+            >
+              <p className="font-bold text-normal text-base">Support Us</p>
+            </CircledLink>
+          </div>
+        </div>
         <p className="mx-auto max-w-5xl text-xs text-vibe opacity-60 text-center mt-2">
           © 2025 - {new Date().getFullYear()} Nexus. Built by a marvel fan, for
           the community.

@@ -35,7 +35,7 @@ export default function PostOptions({ postId }) {
   return (
     <div
       ref={optRef}
-      className="flex flex-col absolute top-full right-0 w-60 border border-panel bg-second rounded shadow-2xl p-2 z-50"
+      className="flex flex-col absolute top-full right-0 w-60 border border-panel bg-second rounded shadow-2xl p-2 z-150"
     >
       <button
         onClick={(e) => {

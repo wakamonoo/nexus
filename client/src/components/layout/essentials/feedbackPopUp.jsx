@@ -13,7 +13,7 @@ export default function FeedbackPopUp() {
   const { feedbacks } = useContext(FeedbackContext);
   const [isOpen, setIsOpen] = useState(false);
 
-  const doneFeedback = feedbacks.find((u) => u.userId === user?.uid);
+  const doneFeedback = feedbacks?.find((u) => u.userId === user?.uid);
 
   useEffect(() => {
     if (!user || doneFeedback) return;

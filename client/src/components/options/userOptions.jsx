@@ -42,7 +42,7 @@ export default function UserOptions({ setShowUserOptions, userOptRef }) {
     <div
       ref={optRef}
       onClick={(e) => e.stopPropagation()}
-      className="fixed z-50 top-18 right-2 sm:right-4 md:right-8 lg:right-16 bg-second w-60 border border-panel h-fit rounded overflow-hidden"
+      className="fixed z-150 top-18 right-2 sm:right-4 md:right-8 lg:right-16 bg-second w-60 border border-panel h-fit rounded overflow-hidden"
     >
       <div className="flex flex-col p-4">
         <Link

@@ -6,10 +6,10 @@ import MenuStructure from "@/components/layout/essentials/menuStructure";
 import LatestReviews from "@/components/layout/home/latestReviews";
 import RinaNews from "@/components/layout/home/rinaNews";
 import Countdown from "@/components/layout/home/countdown";
-import TopWatchers from "@/components/layout/home/topWatchers";
 import Footer from "@/components/layout/home/footer";
 import LatestActivities from "@/components/layout/home/latestActivities";
 import Moments from "@/components/layout/home/moments";
+import Leaderboard from "@/components/layout/home/leaderboard";
 
 export default function Page() {
   return (
@@ -23,7 +23,7 @@ export default function Page() {
           <Banner />
           <Countdown />
           <Moments />
-          <TopWatchers />
+          <Leaderboard />
           <LatestActivities />
           <div className="lg:hidden">
             <LatestReviews />
