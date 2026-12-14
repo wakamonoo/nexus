@@ -92,7 +92,7 @@ export default function TitleMomentsLightbox({
           {orderedMoments.map((moment, index) => {
             const isFront = index === 0;
             const owner = allUsers?.find((u) => u.uid === moment.userId);
-            const loved = momentLoves?.[moment.momentId] ?? moment.loved ?? [];
+            const loved = moment.loved || [];
 
             return (
               <div
@@ -203,7 +203,6 @@ export default function TitleMomentsLightbox({
                         {moment.caption}
                       </p>
                     )}
-
                   </div>
 
                   {user?.uid === owner.uid && (
