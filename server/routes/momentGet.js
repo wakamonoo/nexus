@@ -24,7 +24,7 @@ router.get("/momentGet", async (req, res) => {
   }
 });
 
-router.get("/momentGet/:userId", async (req, res) => {
+router.get("/momentGet/user/:userId", async (req, res) => {
   try {
     const { userId } = req.params;
 
@@ -43,7 +43,28 @@ router.get("/momentGet/:userId", async (req, res) => {
     res.status(200).json(result);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "failed to fetch moment" });
+    res.status(500).json({ error: "failed to fetch user moments" });
+  }
+});
+
+router.get("/momentGet/title/:titleId", async (req, res) => {
+  try {
+    const { titleId } = req.params;
+
+    const client = await clientPromise;
+    const mongodb = process.env.MONGODB;
+    const db = client.db(mongodb);
+
+    const result = await db
+      .collection("moments")
+      .find({ titleId })
+      .sort({ createdAt: -1 })
+      .toArray();
+
+    res.status(200).json(result);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "failed to fetch title moments" });
   }
 });
 

@@ -21,6 +21,7 @@ export const MomentContext = createContext();
 export const MomentProvider = ({ children }) => {
   const [moments, setMoments] = useState([]);
   const [userMoments, setUserMoments] = useState(null);
+  const [titleMoments, setTitleMoments] = useState(null);
   const [momentLoading, setMomentLoading] = useState(true);
 
   useEffect(() => {
@@ -43,7 +44,7 @@ export const MomentProvider = ({ children }) => {
     setMomentLoading(true);
     setUserMoments(null);
     try {
-      const res = await fetch(`${BASE_URL}/api/moments/momentGet/${userId}`);
+      const res = await fetch(`${BASE_URL}/api/moments/momentGet/user/${userId}`);
 
       if (!res.ok) {
         throw new Error("failed to fetch moments");
@@ -60,13 +61,33 @@ export const MomentProvider = ({ children }) => {
     }
   };
 
+  const getTitleMoments = async (titleId) => {
+    setTitleMoments(null);
+    try {
+      const res = await fetch(`${BASE_URL}/api/moments/momentGet/title/${titleId}`);
+
+      if (!res.ok) {
+        throw new Error("failed to fetch moments");
+      }
+
+      const data = await res.json();
+
+      setTitleMoments(data);
+    } catch (err) {
+      console.error(err);
+      setTitleMoments(null);
+    }
+  };
+
   return (
     <MomentContext.Provider
       value={{
         moments,
         setMoments,
         getUserMoments,
+        getTitleMoments,
         userMoments,
+        titleMoments,
         momentLoading,
       }}
     >

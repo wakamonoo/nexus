@@ -68,7 +68,7 @@ if (APP_ENV === "production") {
 
 export default function Title() {
   const { allUsersLoading } = useContext(UserContext);
-  const { moments } = useContext(MomentContext);
+  const { getTitleMoments, titleMoments } = useContext(MomentContext);
   const { reviewToDelete, setReviewToDelete } = useContext(TitleContext);
   const { titleId } = useParams();
   const router = useRouter();
@@ -129,11 +129,13 @@ export default function Title() {
     (a, b) => new Date(a.date) - new Date(b.date),
   )[0];
 
-  const titleMoments = moments.filter(
-    (moment) => String(moment.titleId) === String(titleId),
-  );
+  useEffect(() => {
+    if (titleId) {
+      getTitleMoments(titleId);
+    }
+  }, [titleId]);
 
-  const hasMoments = titleMoments.length > 0;
+  const hasMoments = titleMoments?.length > 0;
 
   const topRankedNumber =
     allUsers
