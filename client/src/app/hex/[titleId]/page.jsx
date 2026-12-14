@@ -17,7 +17,7 @@ import {
   BsThreeDotsVertical,
 } from "react-icons/bs";
 import { TbEyeSpark } from "react-icons/tb";
-import { FiCheckCircle } from "react-icons/fi";
+import { FiCamera, FiCheckCircle } from "react-icons/fi";
 import { format } from "date-fns";
 import { useRouter } from "next/navigation";
 import { LoaderContext } from "@/context/loaderContext";
@@ -48,6 +48,9 @@ import RegularButton from "@/components/buttons/regularButton";
 import TitleInfoLoader from "@/components/loaders/titleInfoLoader";
 import TitleReviewsLoader from "@/components/loaders/titleReviewsLoader";
 import ReviewOptions from "@/components/options/reviewOptions";
+import { MomentContext } from "@/context/momentContext";
+import { PiCameraSlash } from "react-icons/pi";
+import TitleMomentsLightbox from "@/components/lightBoxes/titleMomentsLightbox";
 
 dayjs.extend(relativeTime);
 
@@ -65,6 +68,7 @@ if (APP_ENV === "production") {
 
 export default function Title() {
   const { allUsersLoading } = useContext(UserContext);
+  const { moments } = useContext(MomentContext);
   const { reviewToDelete, setReviewToDelete } = useContext(TitleContext);
   const { titleId } = useParams();
   const router = useRouter();
@@ -73,6 +77,8 @@ export default function Title() {
   const [showSum, setShowSum] = useState(false);
   const { setIsLoading, startActionLoading, finishActionLoading } =
     useContext(LoaderContext);
+  const [showTitleMomentsLightbox, setShowTitleMomentsLightbox] =
+    useState(false);
   const [showAddReviewModal, setShowAddReviewModal] = useState(false);
   const [showTitleMenu, setShowTitleMenu] = useState(false);
   const { user, allUsers, setShowSignInModal } = useContext(UserContext);
@@ -122,6 +128,12 @@ export default function Title() {
   const firstReview = title?.reviews?.sort(
     (a, b) => new Date(a.date) - new Date(b.date),
   )[0];
+
+  const titleMoments = moments.filter(
+    (moment) => String(moment.titleId) === String(titleId),
+  );
+
+  const hasMoments = titleMoments.length > 0;
 
   const topRankedNumber =
     allUsers
@@ -463,7 +475,7 @@ export default function Title() {
                     <SecondaryCircledButton>
                       <FaPlay className="text-xs" />
 
-                      <span className="font-bold text-normal text-xs">
+                      <span className="mt-1 font-bold text-normal text-xs">
                         Watch Trailer
                       </span>
                     </SecondaryCircledButton>
@@ -472,7 +484,7 @@ export default function Title() {
                   <SecondaryCircledButton disabled>
                     <FaVideoSlash className="text-xs" />
 
-                    <span className="font-bold text-normal text-xs">
+                    <span className="mt-1 font-bold text-normal text-xs">
                       Unavailable
                     </span>
                   </SecondaryCircledButton>
@@ -493,7 +505,7 @@ export default function Title() {
                     <MdOutlineReviews className="text-xs" />
                   )}
 
-                  <p className="font-bold text-normal text-xs">
+                  <p className="mt-1 font-bold text-normal text-xs">
                     {title?.status === "upcoming"
                       ? "Unavailable"
                       : doneReview
@@ -501,6 +513,26 @@ export default function Title() {
                         : "Add Review"}
                   </p>
                 </SecondaryCircledButton>
+
+                {hasMoments ? (
+                  <SecondaryCircledButton
+                    onClick={() => setShowTitleMomentsLightbox(true)}
+                  >
+                    <FiCamera className="text-xs" />
+
+                    <span className="mt-1 font-bold text-normal text-xs">
+                      Moments
+                    </span>
+                  </SecondaryCircledButton>
+                ) : (
+                  <SecondaryCircledButton disabled>
+                    <PiCameraSlash className="text-xs" />
+
+                    <span className="mt-1 font-bold text-normal text-xs">
+                      Empty Moments
+                    </span>
+                  </SecondaryCircledButton>
+                )}
 
                 {user &&
                 title?.category !== "legacy" &&
@@ -518,7 +550,7 @@ export default function Title() {
                       <RiLockFill className="text-xs" />
                     )}
 
-                    <p className="font-bold text-normal text-xs">
+                    <p className="mt-1 font-bold text-normal text-xs">
                       {title?.status === "upcoming"
                         ? "Unavailable"
                         : title?.category === "mcu"
@@ -880,6 +912,13 @@ export default function Title() {
           setShowAddReviewModal={setShowAddReviewModal}
           titleId={titleId}
           setTitle={setTitle}
+        />
+      )}
+      {showTitleMomentsLightbox && title && (
+        <TitleMomentsLightbox
+          setShowTitleMomentsLightbox={setShowTitleMomentsLightbox}
+          titleMoments={titleMoments}
+          title={title}
         />
       )}
       {showConfirmReviewDeleteModal && (

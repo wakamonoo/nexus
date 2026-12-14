@@ -31,8 +31,7 @@ export default function ConfirmMomentDeleteModal({
 }) {
   const { user } = useContext(UserContext);
   const { setMoments } = useContext(MomentContext);
-  const { startActionLoading, finishActionLoading } =
-    useContext(LoaderContext);
+  const { startActionLoading, finishActionLoading } = useContext(LoaderContext);
   const requestInFlight = useRef(false);
 
   const handleMomentDelete = async () => {
@@ -45,6 +44,9 @@ export default function ConfirmMomentDeleteModal({
     try {
       await fetch(`${BASE_URL}/api/moments/deleteMoment/${momentToDelete}`, {
         method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
           userId: user?.uid,
         }),
@@ -124,9 +126,7 @@ export default function ConfirmMomentDeleteModal({
           <SecondaryButton onClick={handleMomentDelete}>
             <p className="font-bold text-normal text-base">Confirm</p>
           </SecondaryButton>
-          <RegularButton
-            onClick={() => setShowConfirmMomentDeleteModal(false)}
-          >
+          <RegularButton onClick={() => setShowConfirmMomentDeleteModal(false)}>
             <p className="font-bold text-normal text-base">Cancel</p>
           </RegularButton>
         </div>
