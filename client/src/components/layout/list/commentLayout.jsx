@@ -1,5 +1,4 @@
 "use client";
-import ConfirmListCommentDelete from "@/components/modals/confirmListCommentDelete";
 import { UserContext } from "@/context/userContext";
 import { LoaderContext } from "@/context/loaderContext";
 import dayjs from "dayjs";
@@ -7,11 +6,13 @@ import Link from "next/link";
 import { useContext, useState } from "react";
 import { Bs1CircleFill } from "react-icons/bs";
 import { FaTrash } from "react-icons/fa";
+import ConfirmListCommentDeleteModal from "@/components/modals/confirmListCommentDeleteModal";
 
 export default function CommentLayout({ comment, firstComment, listId }) {
   const { allUsers, user } = useContext(UserContext);
   const { setIsLoading } = useContext(LoaderContext);
-  const [showConfirmListCommentDelete, setShowConfirmListCommentDelete] = useState(false);
+  const [showConfirmListCommentDeleteModal, setShowConfirmListCommentDelete] =
+    useState(false);
 
   const commentor = allUsers.find((u) => u.uid === comment.userId);
 
@@ -70,8 +71,8 @@ export default function CommentLayout({ comment, firstComment, listId }) {
           </div>
         </div>
       </div>
-      {showConfirmListCommentDelete && (
-        <ConfirmListCommentDelete
+      {showConfirmListCommentDeleteModal && (
+        <ConfirmListCommentDeleteModal
           setShowConfirmListCommentDelete={setShowConfirmListCommentDelete}
           comment={comment}
           listId={listId}

@@ -118,7 +118,7 @@ export default function ConfirmCommentDeleteModal({
         className="relative w-full max-w-md overflow-hidden rounded-2xl border border-panel bg-second shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-panel p-4">
-          <h1 className="text-base font-bold text-normal">Delete comment</h1>
+          <h1 className="text-base font-bold text-normal">Delete Comment</h1>
           <button
             onClick={(e) => {
               e.stopPropagation();

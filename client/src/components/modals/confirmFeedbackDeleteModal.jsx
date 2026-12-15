@@ -1,11 +1,10 @@
+"use client";
+import { useContext, useRef } from "react";
 import { MdClose } from "react-icons/md";
 import Swal from "sweetalert2";
-import RegularButton from "../buttons/regularButton";
-import { useContext, useEffect, useRef, useState } from "react";
-import { LoaderContext } from "@/context/loaderContext";
-import { ListContext } from "@/context/listContext";
-import { createPortal } from "react-dom";
 import SecondaryButton from "../buttons/secondaryButton";
+import RegularButton from "../buttons/regularButton";
+import { LoaderContext } from "@/context/loaderContext";
 
 const APP_ENV = process.env.NEXT_PUBLIC_APP_ENV;
 
@@ -19,54 +18,42 @@ if (APP_ENV === "production") {
   BASE_URL = "http://localhost:4000";
 }
 
-export default function ConfirmListCommentDelete({
-  setShowConfirmListCommentDelete,
-  comment,
-  listId,
+export default function ConfirmFeedbackDeleteModal({
+  feedbackToDelete,
+  userId,
+  setFeedbacks,
+  setShowConfirmFeedbackDeleteModal,
 }) {
-  const { startActionLoading, finishActionLoading } =
-    useContext(LoaderContext);
-  const { setLists } = useContext(ListContext);
-  const [mounted, setMounted] = useState(false);
+  const { startActionLoading, finishActionLoading } = useContext(LoaderContext);
   const requestInFlight = useRef(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const handleCommentDelete = async () => {
-    const actionId = `delete-list-comment:${comment.commentId}`;
+  const handleFeedbackDelete = async () => {
+    const actionId = `delete-feedback:${feedbackToDelete}`;
     if (requestInFlight.current) return;
-    if (!startActionLoading(actionId, "Deleting comment...")) return;
+    if (!startActionLoading(actionId, "Deleting feedback...")) return;
     requestInFlight.current = true;
-    setShowConfirmListCommentDelete(false);
+    setShowConfirmFeedbackDeleteModal(false);
 
     try {
-      await fetch(`${BASE_URL}/api/lists/deleteComment/${comment.commentId}`, {
-        method: "DELETE",
-        headers: {
-          "Content-Type": "application/json",
+      await fetch(
+        `${BASE_URL}/api/feedbacks/deleteFeedback/${feedbackToDelete}`,
+        {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ userId }),
         },
-        body: JSON.stringify({ userId: comment.userId }),
-      });
+      );
 
-      setLists((prev) =>
-        prev.map((list) =>
-          list.listId === listId
-            ? {
-                ...list,
-                comments: list.comments.filter(
-                  (item) => item.commentId !== comment.commentId,
-                ),
-              }
-            : list,
-        ),
+      setFeedbacks((prev) =>
+        prev.filter((f) => f.feedbackId !== feedbackToDelete),
       );
 
       Swal.fire({
         toast: true,
         position: "bottom-start",
-        title: "Comment have been deleted!",
+        title: "Feedback have been deleted!",
         icon: "success",
         timer: 2000,
         showConfirmButton: false,
@@ -83,7 +70,7 @@ export default function ConfirmListCommentDelete({
       Swal.fire({
         toast: true,
         position: "bottom-start",
-        title: "Failed deleting comment!",
+        title: "Failed deleting feedback!",
         icon: "error",
         timer: 2000,
         showConfirmButton: false,
@@ -101,11 +88,9 @@ export default function ConfirmListCommentDelete({
     }
   };
 
-  if (!mounted) return null;
-
-  return createPortal(
+  return (
     <div
-      onClick={() => setShowConfirmListCommentDelete(false)}
+      onClick={() => setShowConfirmFeedbackDeleteModal(false)}
       className="fixed inset-0 z-150 flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm"
     >
       <div
@@ -113,11 +98,11 @@ export default function ConfirmListCommentDelete({
         className="relative w-full max-w-md overflow-hidden rounded-2xl border border-panel bg-second shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-panel p-4">
-          <h1 className="text-base font-bold text-normal">Delete comment</h1>
+          <h1 className="text-base font-bold text-normal">Delete Feedback</h1>
           <button
             onClick={(e) => {
               e.stopPropagation();
-              setShowConfirmListCommentDelete(false);
+              setShowConfirmFeedbackDeleteModal(false);
             }}
             className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-vibe transition hover:bg-(--color-panel) hover:text-(--color-accent) shrink-0"
           >
@@ -126,21 +111,20 @@ export default function ConfirmListCommentDelete({
         </div>
         <div className="p-4">
           <p className="text-center text-normal font-bold leading-5">
-            Are you sure you want to delete this comment?
+            Are you sure you want to permanently delete your feeback?
           </p>
         </div>
         <div className="flex gap-2 border-t border-panel p-4">
-          <SecondaryButton onClick={handleCommentDelete}>
+          <SecondaryButton onClick={handleFeedbackDelete}>
             <p className="font-bold text-normal text-base">Confirm</p>
           </SecondaryButton>
           <RegularButton
-            onClick={() => setShowConfirmListCommentDelete(false)}
+            onClick={() => setShowConfirmFeedbackDeleteModal(false)}
           >
             <p className="font-bold text-normal text-base">Cancel</p>
           </RegularButton>
         </div>
       </div>
-    </div>,
-    document.body,
+    </div>
   );
 }
