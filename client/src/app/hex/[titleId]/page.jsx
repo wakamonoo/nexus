@@ -881,7 +881,7 @@ export default function Title() {
                                             review.reviewId,
                                           ])
                                         }
-                                        className="flex items-center justify-center gap-0.5 bg-panel border border-vibranium/30 rounded-full px-4 py-2 text-xs font-bold text-normal hover:bg-(--color-secondary) active:bg-(--color-secondary) transition=all duration-200 cursor-pointer"
+                                        className="flex items-center justify-center gap-0.5 bg-panel border border-(--color-vibranium) rounded-full px-4 py-2 text-xs font-bold text-normal hover:bg-(--color-secondary) active:bg-(--color-secondary) transition=all duration-200 cursor-pointer"
                                       >
                                         <GiEyeShield className="text-xs text-muted shrink-0" />
                                         <p className="text-xs text-muted">

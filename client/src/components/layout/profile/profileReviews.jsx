@@ -187,7 +187,7 @@ export default function ProfileReviews({ profileUser }) {
                       <div className="p-2">
                         <div className="flex-1 min-w-0">
                           {review.isSpoiler ? (
-                            <div className="flex items-center justify-center gap-2 mt-2 p-2 rounded-lg bg-panel border border-(--color-secondary)">
+                            <div className="flex items-center justify-center gap-2 mt-2 p-2 rounded-lg bg-panel border border-(--color-vibranium)">
                               <GiEyeShield className="text-sm text-muted shrink-0" />
                               <p className="text-xs text-vibe font-semibold">
                                 This review contains spoilers

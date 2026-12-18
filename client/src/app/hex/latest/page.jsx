@@ -6,7 +6,6 @@ import { LoaderContext } from "@/context/loaderContext";
 import { useRouter } from "next/navigation";
 import ShowListLoader from "@/components/loaders/showListLoader";
 import { WatchContext } from "@/context/watchContext";
-import { UserContext } from "@/context/userContext";
 import TitleCard from "@/components/layout/title/titleCard";
 
 export default function Latest() {
