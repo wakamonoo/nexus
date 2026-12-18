@@ -13,6 +13,7 @@ import { SocketContext } from "@/context/socketContext";
 import ReviewsLoader from "@/components/loaders/reviewsLoader";
 import ReviewOptions from "@/components/options/reviewOptions";
 import Link from "next/link";
+import { GiEyeShield } from "react-icons/gi";
 
 dayjs.extend(relativeTime);
 
@@ -87,7 +88,7 @@ export default function ProfileReviews({ profileUser }) {
                     <Link
                       href={`/hex/${review.titleId}`}
                       onClick={() => setIsLoading(true)}
-                      className="group relative overflow-hidden rounded-3xl border border-panel bg-second cursor-pointer transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
+                      className="group relative block w-full overflow-hidden rounded-3xl border border-panel bg-second cursor-pointer transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
                     >
                       {review.userId === user?.uid && (
                         <div className="absolute top-2 right-4 z-10">
@@ -184,13 +185,24 @@ export default function ProfileReviews({ profileUser }) {
                         </div>
                       </div>
                       <div className="p-2">
-                        <div className="flex items-start">
-                          <div className="flex items-center justify-center w-8 h-8 shrink-0">
-                            <FaQuoteLeft className="text-xs opacity-60" />
-                          </div>
-                          <p className="text-base text-vibe leading-tight line-clamp-2 mt-2">
-                            {review.textReview}
-                          </p>
+                        <div className="flex-1 min-w-0">
+                          {review.isSpoiler ? (
+                            <div className="flex items-center justify-center gap-2 mt-2 p-2 rounded-lg bg-panel border border-(--color-secondary)">
+                              <GiEyeShield className="text-sm text-muted shrink-0" />
+                              <p className="text-xs text-vibe font-semibold">
+                                This review contains spoilers
+                              </p>
+                            </div>
+                          ) : (
+                            <div className="flex items-start">
+                              <div className="flex items-center justify-center w-8 h-8 shrink-0">
+                                <FaQuoteLeft className="text-xs opacity-60 shrink-0" />
+                              </div>
+                              <p className="text-base text-vibe leading-tight line-clamp-2 mt-2">
+                                {review.textReview}
+                              </p>
+                            </div>
+                          )}
                         </div>
                         <div className="p-2 flex justify-end">
                           <span className="text-xs opacity-60">

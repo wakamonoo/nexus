@@ -1,5 +1,5 @@
 import { TitleContext } from "@/context/titleContext";
-import { useContext, useEffect, useRef } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { FaQuoteLeft } from "react-icons/fa";
 import Link from "next/link";
 import { MdRateReview } from "react-icons/md";
@@ -10,6 +10,7 @@ import { SocketContext } from "@/context/socketContext";
 import { UserContext } from "@/context/userContext";
 import { useRouter } from "next/navigation";
 import { LoaderContext } from "@/context/loaderContext";
+import { GiEyeShield } from "react-icons/gi";
 
 dayjs.extend(relativeTime);
 
@@ -130,13 +131,24 @@ export default function LatestReviews() {
         </div>
       </div>
       <div className="p-2">
-        <div className="flex items-start">
-          <div className="flex items-center justify-center w-8 h-8 shrink-0">
-            <FaQuoteLeft className="text-xs opacity-60" />
-          </div>
-          <p className="text-base text-vibe leading-tight line-clamp-2 mt-2">
-            {review.textReview}
-          </p>
+        <div className="flex-1 min-w-0">
+          {review.isSpoiler ? (
+            <div className="flex items-center justify-center gap-2 mt-2 p-2 rounded-lg bg-panel border border-(--color-secondary)">
+              <GiEyeShield className="text-sm text-muted shrink-0" />
+              <p className="text-xs text-vibe font-semibold">
+                This review contains spoilers
+              </p>
+            </div>
+          ) : (
+            <div className="flex items-start">
+              <div className="flex items-center justify-center w-8 h-8 shrink-0">
+                <FaQuoteLeft className="text-xs opacity-60 shrink-0" />
+              </div>
+              <p className="text-base text-vibe leading-tight line-clamp-2 mt-2">
+                {review.textReview}
+              </p>
+            </div>
+          )}
         </div>
         <div className="p-2 flex justify-end">
           <span className="text-xs opacity-60">

@@ -24,9 +24,14 @@ import { LoaderContext } from "@/context/loaderContext";
 import ShowLoader from "@/components/loaders/titleInfoLoader";
 import AddReviewModal from "@/components/modals/addReviewModal";
 import { UserContext } from "@/context/userContext";
-import { MdClose, MdOutlineReviews, MdRateReview } from "react-icons/md";
+import {
+  MdClose,
+  MdOutlineReviews,
+  MdRateReview,
+  MdVisibility,
+} from "react-icons/md";
 import TitleOptions from "@/components/options/titleOptions";
-import { GiTrophy } from "react-icons/gi";
+import { GiEyeShield, GiTrophy } from "react-icons/gi";
 import SecondaryCircledButton from "@/components/buttons/secondaryCircledButton";
 import SecondaryCircledLink from "@/components/links/secondaryCircledLink";
 import ConfirmReviewDeleteModal from "@/components/modals/confirmReviewDeleteModal";
@@ -85,6 +90,7 @@ export default function Title() {
   const [showConfirmReviewDeleteModal, setShowConfirmReviewDeleteModal] =
     useState(false);
   const [selectedReview, setSelectedReview] = useState(null);
+  const [revealedReviews, setRevealedReviews] = useState([]);
   const { reviewVotes } = useContext(SocketContext);
   const voteRequestsInFlight = useRef(new Set());
 
@@ -854,13 +860,42 @@ export default function Title() {
                             </div>
                           </div>
                           <div className="border-t border-(--color-vibranium)/20 mt-2">
-                            <div className="flex items-start">
+                            <div className="flex items-start mt-2">
                               <div className="flex items-center justify-center w-8 h-8 shrink-0">
                                 <FaQuoteLeft className="text-xs opacity-60" />
                               </div>
-                              <p className="text-base text-vibe leading-tight mt-2">
-                                {review.textReview}
-                              </p>
+
+                              <div className="relative flex-1 min-w-0">
+                                {review.isSpoiler &&
+                                !revealedReviews.includes(review.reviewId) ? (
+                                  <div className="relative">
+                                    <p className="text-base text-vibe leading-tight mt-2 blur-md select-none">
+                                      {review.textReview}
+                                    </p>
+
+                                    <div className="absolute inset-0 flex items-center justify-center">
+                                      <button
+                                        onClick={() =>
+                                          setRevealedReviews((prev) => [
+                                            ...prev,
+                                            review.reviewId,
+                                          ])
+                                        }
+                                        className="flex items-center justify-center gap-0.5 bg-panel border border-vibranium/30 rounded-full px-4 py-2 text-xs font-bold text-normal hover:bg-(--color-secondary) active:bg-(--color-secondary) transition=all duration-200 cursor-pointer"
+                                      >
+                                        <GiEyeShield className="text-xs text-muted shrink-0" />
+                                        <p className="text-xs text-muted">
+                                          Read Spoiler
+                                        </p>
+                                      </button>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <p className="text-base text-vibe leading-tight mt-2 whitespace-pre-wrap">
+                                    {review.textReview}
+                                  </p>
+                                )}
+                              </div>
                             </div>
                           </div>
                           <div className="flex flex-col items-end  mt-4 px-2 gap-2">

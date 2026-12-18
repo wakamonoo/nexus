@@ -6,7 +6,7 @@ const router = express.Router();
 
 router.post("/addReview", async (req, res) => {
   try {
-    const { titleId, userId, textReview } = req.body;
+    const { titleId, userId, textReview, isSpoiler } = req.body;
 
     const io = req.app.get("io");
     const client = await clientPromise;
@@ -93,6 +93,7 @@ router.post("/addReview", async (req, res) => {
       reviewId: `review-${uuidv4()}`,
       userId,
       textReview,
+      isSpoiler: Boolean(isSpoiler),
       date: new Date(),
     };
 
@@ -104,6 +105,7 @@ router.post("/addReview", async (req, res) => {
       titleId,
       userId,
       textReview,
+      isSpoiler: Boolean(isSpoiler),
       date: new Date(),
     };
 

@@ -25,8 +25,8 @@ export default function AddReviewModal({
 }) {
   const { user } = useContext(UserContext);
   const [reviewText, setReviewText] = useState("");
-  const { startActionLoading, finishActionLoading } =
-    useContext(LoaderContext);
+  const [isSpoiler, setIsSpoiler] = useState(false);
+  const { startActionLoading, finishActionLoading } = useContext(LoaderContext);
   const requestInFlight = useRef(false);
 
   const postReview = async () => {
@@ -42,6 +42,7 @@ export default function AddReviewModal({
         titleId,
         userId: user.uid,
         textReview: reviewText,
+        isSpoiler: Boolean(isSpoiler),
       };
 
       const res = await fetch(`${BASE_URL}/api/reviews/addReview`, {
@@ -140,6 +141,25 @@ export default function AddReviewModal({
               placeholder="inifinity thoughts, one review box..."
               className="bg-text text-base text-brand w-full h-64 rounded p-2"
             />
+            <div className="flex items-center justify-between py-2">
+              <label
+                htmlFor="spoiler-toggle"
+                className="flex items-center gap-2 text-sm text-vibe cursor-pointer"
+              >
+                <input
+                  id="spoiler-toggle"
+                  type="checkbox"
+                  checked={isSpoiler}
+                  onChange={(e) => setIsSpoiler(e.target.checked)}
+                  className="accent-(--color-accent) cursor-pointer"
+                />
+                Contains spoilers
+              </label>
+
+              <span className="text-xs text-vibe opacity-60">
+                Hide review content
+              </span>
+            </div>
           </div>
         </div>
         <div className="flex border-t border-panel p-4">

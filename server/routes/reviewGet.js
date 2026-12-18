@@ -21,6 +21,7 @@ router.get("/latestReviewsGet", async (req, res) => {
             reviewId: "$reviews.reviewId",
             userId: "$reviews.userId",
             textReview: "$reviews.textReview",
+            isSpoiler: "$reviews.isSpoiler",
             date: "$reviews.date",
             upvotes: "$reviews.upvotes",
             downvotes: "$reviews.downvotes",
